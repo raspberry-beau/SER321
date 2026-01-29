@@ -1,37 +1,15 @@
 public class GameEngine {
-    private static final int MAX_ATTEMPTS = 10;
 
     private final int min;
     private final int max;
     private int target;
     private int attempts;
     private boolean gameWon;
-<<<<<<< HEAD
     private boolean userQuit;
-=======
-<<<<<<< HEAD
-    private boolean gameOver;
->>>>>>> 45aa640 (Add maxAttempts constant and game over state)
-=======
-    private boolean hintsEnabled;
->>>>>>> 30ea821 (started hint)
->>>>>>> dev
 
     public GameEngine(int min, int max) {
         this.min = min;
         this.max = max;
-        this.attempts = 0;
-        this.gameWon = false;
-<<<<<<< HEAD
-        this.userQuit = false;
-=======
-<<<<<<< HEAD
-        this.gameOver = false;
->>>>>>> 45aa640 (Add maxAttempts constant and game over state)
-=======
-        this.hintsEnabled = true;
->>>>>>> 30ea821 (started hint)
->>>>>>> dev
         reset();
     }
 
@@ -46,38 +24,13 @@ public class GameEngine {
 
         if (guess == target) {
             gameWon = true;
-            return new GuessResult(true, "Correct! You guessed it in " + attempts + " attempts.", attempts);
-<<<<<<< HEAD
+            return new GuessResult(true,
+                    "Correct! You guessed it in " + attempts + " attempts.",
+                    attempts);
         } else if (guess < target) {
             return new GuessResult(false, "Too low! Try a higher number.", attempts);
         } else {
             return new GuessResult(false, "Too high! Try a lower number.", attempts);
-=======
-<<<<<<< HEAD
-        } else if (attempts >= MAX_ATTEMPTS) {
-            gameOver = true;
-            return new GuessResult(false, "Game Over! You've used all " + MAX_ATTEMPTS + " attempts. The number was " + target + ".", attempts);
-        } else {
-            int remaining = MAX_ATTEMPTS - attempts;
-=======
-        } else {
-            String hint = getHint(guess);
->>>>>>> dev
-            GuessResult result;
-            if (guess < target) {
-                result = new GuessResult(false, "Too low!", attempts);
-            } else {
-                result = new GuessResult(false, "Too high!", attempts);
-            }
-<<<<<<< HEAD
-            result.setRemainingAttempts(remaining);
-            return result;
->>>>>>> e367776 (Implement max attempts logic and game over condition)
-=======
-            result.setHint(hint);
-            return result;
->>>>>>> 30ea821 (started hint)
->>>>>>> dev
         }
     }
 
@@ -85,32 +38,19 @@ public class GameEngine {
         target = Utils.randomInt(min, max);
         attempts = 0;
         gameWon = false;
-<<<<<<< HEAD
         userQuit = false;
-=======
-        gameOver = false;
->>>>>>> 45aa640 (Add maxAttempts constant and game over state)
     }
 
     public boolean isGameWon() {
         return gameWon;
     }
 
-<<<<<<< HEAD
     public boolean hasUserQuit() {
         return userQuit;
-=======
-    public boolean isGameOver() {
-        return gameOver;
->>>>>>> 45aa640 (Add maxAttempts constant and game over state)
     }
 
     public int getAttempts() {
         return attempts;
-    }
-
-    public int getMaxAttempts() {
-        return MAX_ATTEMPTS;
     }
 
     public int getMin() {
@@ -119,28 +59,6 @@ public class GameEngine {
 
     public int getMax() {
         return max;
-    }
-
-    public boolean isHintsEnabled() {
-        return hintsEnabled;
-    }
-
-    public void setHintsEnabled(boolean enabled) {
-        this.hintsEnabled = enabled;
-    }
-
-    private String getHint(int guess) {
-        if (!hintsEnabled) {
-            return "";
-        }
-
-        int diff = Math.abs(target - guess);
-        if (attempts >= 3 && diff <= 10) {
-            return " HINT: You're very close!";
-        } else if (attempts >= 5 && diff <= 20) {
-            return " HINT: Getting warmer!";
-        }
-        return "";
     }
 
     // For testing purposes only
